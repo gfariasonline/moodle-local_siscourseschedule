@@ -66,17 +66,25 @@ class course_schedule_form extends \moodleform {
         $mform->addElement('hidden', 'slotsjson');
         $mform->setType('slotsjson', PARAM_RAW);
         $mform->setDefault('slotsjson', '[]');
-        $mform->addElement('static', 'schedulegrid', get_string('weeklygrid', 'local_siscourseschedule'),
-            \html_writer::div('', '', ['id' => 'local-sis-courseschedule-grid']));
+        $mform->addElement(
+            'static',
+            'schedulegrid',
+            get_string('weeklygrid', 'local_siscourseschedule'),
+            \html_writer::div('', '', ['id' => 'local-sis-courseschedule-grid'])
+        );
 
         $days = [];
-        foreach ([1 => 'monday', 2 => 'tuesday', 3 => 'wednesday', 4 => 'thursday', 5 => 'friday', 6 => 'saturday',
-                7 => 'sunday'] as $number => $identifier) {
+        foreach (
+            [1 => 'monday', 2 => 'tuesday', 3 => 'wednesday', 4 => 'thursday', 5 => 'friday', 6 => 'saturday',
+                7 => 'sunday'] as $number => $identifier
+        ) {
             $days[$number] = get_string($identifier, 'calendar');
         }
         $strings = [];
-        foreach (['help', 'copyweekdays', 'clearweek', 'listtitle', 'addperiod', 'remove', 'empty', 'weekday', 'starttime',
-                'endtime'] as $identifier) {
+        foreach (
+            ['help', 'copyweekdays', 'clearweek', 'listtitle', 'addperiod', 'remove', 'empty', 'weekday', 'starttime',
+                'endtime'] as $identifier
+        ) {
             $strings[$identifier] = get_string('grid_' . $identifier, 'local_siscourseschedule');
         }
         global $PAGE;
@@ -122,8 +130,10 @@ class course_schedule_form extends \moodleform {
         }
         $slots = [];
         foreach ($decoded as $item) {
-            if (!is_array($item) || !is_int($item['weekday'] ?? null) || !is_int($item['startminute'] ?? null)
-                    || !is_int($item['endminute'] ?? null)) {
+            if (
+                !is_array($item) || !is_int($item['weekday'] ?? null) || !is_int($item['startminute'] ?? null)
+                    || !is_int($item['endminute'] ?? null)
+            ) {
                 return [[], 'errorinvalidslots'];
             }
             [$day, $start, $end] = [$item['weekday'], $item['startminute'], $item['endminute']];
