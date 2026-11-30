@@ -87,12 +87,14 @@ class course_schedule_form extends \moodleform {
         ) {
             $strings[$identifier] = get_string('grid_' . $identifier, 'local_siscourseschedule');
         }
-        global $PAGE;
+        global $CFG, $PAGE;
         $PAGE->requires->js_call_amd('local_siscourseschedule/schedule_grid', 'init', [[
             'selector' => '#local-sis-courseschedule-grid',
             'field' => 'slotsjson',
             'days' => $days,
             'strings' => $strings,
+            // Bootstrap 5 (Moodle 5.0+) renamed custom-select to form-select.
+            'selectclass' => $CFG->branch >= 500 ? 'form-select' : 'custom-select',
         ]]);
 
         $this->add_action_buttons();

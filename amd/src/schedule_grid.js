@@ -130,7 +130,8 @@ const element = (tag, attributes = {}, text = '') => {
 /**
  * Initialise the grid.
  *
- * @param {Object} config Keys: selector (mount point), field (hidden input name), strings (labels), days (labels by number).
+ * @param {Object} config Keys: selector (mount point), field (hidden input name), strings (labels), days (labels by number),
+ *     selectclass (CSS class of the weekday select).
  */
 export const init = (config) => {
     const root = document.querySelector(config.selector);
@@ -146,23 +147,23 @@ export const init = (config) => {
         slots = [];
     }
 
-    const toolbar = element('div', {class: 'lsc-toolbar'});
-    const copyButton = element('button', {type: 'button', class: 'btn btn-secondary btn-sm'}, strings.copyweekdays);
-    const clearButton = element('button', {type: 'button', class: 'btn btn-secondary btn-sm'}, strings.clearweek);
+    const toolbar = element('div', {'class': 'lsc-toolbar'});
+    const copyButton = element('button', {type: 'button', 'class': 'btn btn-secondary btn-sm'}, strings.copyweekdays);
+    const clearButton = element('button', {type: 'button', 'class': 'btn btn-secondary btn-sm'}, strings.clearweek);
     toolbar.append(copyButton, clearButton);
 
-    const scroller = element('div', {class: 'lsc-scroller'});
-    const grid = element('div', {class: 'lsc-grid', role: 'presentation'});
+    const scroller = element('div', {'class': 'lsc-scroller'});
+    const grid = element('div', {'class': 'lsc-grid', role: 'presentation'});
     scroller.append(grid);
     const cells = {};
 
-    grid.append(element('div', {class: 'lsc-corner'}));
-    DAYS.forEach((day) => grid.append(element('div', {class: 'lsc-dayhead'}, config.days[day])));
+    grid.append(element('div', {'class': 'lsc-corner'}));
+    DAYS.forEach((day) => grid.append(element('div', {'class': 'lsc-dayhead'}, config.days[day])));
     for (let row = 0; row < ROWS; row++) {
-        const label = element('div', {class: 'lsc-time'}, row % 2 === 0 ? formatMinute(row * STEP) : '');
+        const label = element('div', {'class': 'lsc-time'}, row % 2 === 0 ? formatMinute(row * STEP) : '');
         grid.append(label);
         DAYS.forEach((day) => {
-            const cell = element('div', {class: 'lsc-cell' + (row % 2 === 0 ? ' lsc-hour' : '')});
+            const cell = element('div', {'class': 'lsc-cell' + (row % 2 === 0 ? ' lsc-hour' : '')});
             cell.dataset.day = day;
             cell.dataset.row = row;
             cells[day + '-' + row] = cell;
@@ -170,16 +171,16 @@ export const init = (config) => {
         });
     }
 
-    const listTitle = element('h4', {class: 'lsc-listtitle'}, strings.listtitle);
-    const list = element('div', {class: 'lsc-list'});
-    const adder = element('div', {class: 'lsc-adder'});
-    const daySelect = element('select', {class: 'custom-select', 'aria-label': strings.weekday});
+    const listTitle = element('h4', {'class': 'lsc-listtitle'}, strings.listtitle);
+    const list = element('div', {'class': 'lsc-list'});
+    const adder = element('div', {'class': 'lsc-adder'});
+    const daySelect = element('select', {'class': config.selectclass || 'custom-select', 'aria-label': strings.weekday});
     DAYS.forEach((day) => daySelect.append(element('option', {value: day}, config.days[day])));
-    const addButton = element('button', {type: 'button', class: 'btn btn-secondary btn-sm'}, strings.addperiod);
+    const addButton = element('button', {type: 'button', 'class': 'btn btn-secondary btn-sm'}, strings.addperiod);
     adder.append(daySelect, addButton);
 
     root.replaceChildren(
-        element('p', {class: 'lsc-help text-muted'}, strings.help), toolbar, scroller, listTitle, list, adder
+        element('p', {'class': 'lsc-help text-muted'}, strings.help), toolbar, scroller, listTitle, list, adder
     );
 
     const paint = (preview) => {
@@ -204,23 +205,23 @@ export const init = (config) => {
     const renderList = () => {
         list.replaceChildren();
         if (!slots.length) {
-            list.append(element('p', {class: 'text-muted'}, strings.empty));
+            list.append(element('p', {'class': 'text-muted'}, strings.empty));
             return;
         }
         slots.forEach((slot, index) => {
-            const row = element('div', {class: 'lsc-row'});
-            row.append(element('span', {class: 'lsc-rowday'}, config.days[slot.weekday]));
+            const row = element('div', {'class': 'lsc-row'});
+            row.append(element('span', {'class': 'lsc-rowday'}, config.days[slot.weekday]));
             const dayLabel = config.days[slot.weekday];
             const start = element('input', {
-                type: 'text', size: 5, class: 'form-control form-control-sm',
+                type: 'text', size: 5, 'class': 'form-control form-control-sm',
                 'aria-label': strings.starttime + ', ' + dayLabel, value: formatMinute(slot.startminute),
             });
             const end = element('input', {
-                type: 'text', size: 5, class: 'form-control form-control-sm',
+                type: 'text', size: 5, 'class': 'form-control form-control-sm',
                 'aria-label': strings.endtime + ', ' + dayLabel, value: formatMinute(slot.endminute),
             });
             const remove = element('button', {
-                type: 'button', class: 'btn btn-link btn-sm', 'aria-label': strings.remove + ' ' + config.days[slot.weekday] +
+                type: 'button', 'class': 'btn btn-link btn-sm', 'aria-label': strings.remove + ' ' + config.days[slot.weekday] +
                     ' ' + formatMinute(slot.startminute) + '-' + formatMinute(slot.endminute),
             }, strings.remove);
             const update = () => {
@@ -243,7 +244,7 @@ export const init = (config) => {
                 slots.splice(index, 1);
                 commit();
             });
-            row.append(start, element('span', {class: 'lsc-sep', 'aria-hidden': 'true'}, '–'), end, remove);
+            row.append(start, element('span', {'class': 'lsc-sep', 'aria-hidden': 'true'}, '–'), end, remove);
             list.append(row);
         });
     };
