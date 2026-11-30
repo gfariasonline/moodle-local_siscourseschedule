@@ -17,7 +17,7 @@
 /**
  * Event observers.
  *
- * @package    local_sis_courseschedule
+ * @package    local_siscourseschedule
  * @author     Thiago Serrão
  * @copyright  2026 SIS
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -28,6 +28,6 @@ defined('MOODLE_INTERNAL') || die();
 $observers = [
     [
         'eventname' => '\core\event\course_deleted',
-        'callback' => '\local_sis_courseschedule\observer::course_deleted',
+        'callback' => '\local_siscourseschedule\observer::course_deleted',
     ],
 ];

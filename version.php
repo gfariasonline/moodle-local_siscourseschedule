@@ -17,7 +17,7 @@
 /**
  * Plugin version and compatibility metadata.
  *
- * @package    local_sis_courseschedule
+ * @package    local_siscourseschedule
  * @author     Thiago Serrão
  * @copyright  2026 SIS
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -25,9 +25,9 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->component = 'local_sis_courseschedule';
-$plugin->version = 2026101902;
+$plugin->component = 'local_siscourseschedule';
+$plugin->version = 2026113000;
 $plugin->requires = 2024100700; // Moodle 4.5.
 $plugin->supported = [405, 503]; // Moodle 4.5 to 5.3 (branch numbers).
 $plugin->maturity = MATURITY_ALPHA;
-$plugin->release = '0.2.0';
+$plugin->release = '0.3.0';

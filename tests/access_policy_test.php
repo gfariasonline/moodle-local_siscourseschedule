@@ -14,23 +14,23 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_sis_courseschedule;
+namespace local_siscourseschedule;
 
 use DateTimeImmutable;
 use DateTimeZone;
-use local_sis_courseschedule\local\access_policy;
-use local_sis_courseschedule\local\schedule_evaluator;
-use local_sis_courseschedule\local\schedule_repository;
+use local_siscourseschedule\local\access_policy;
+use local_siscourseschedule\local\schedule_evaluator;
+use local_siscourseschedule\local\schedule_repository;
 
 /**
  * Tests for the access policy.
  *
- * @package    local_sis_courseschedule
+ * @package    local_siscourseschedule
  * @category   test
  * @author     Thiago Serrão
  * @copyright  2026 SIS
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_sis_courseschedule\local\access_policy
+ * @covers     \local_siscourseschedule\local\access_policy
  */
 final class access_policy_test extends \advanced_testcase {
     /** @var string Course timezone used in the tests. */
@@ -124,7 +124,7 @@ final class access_policy_test extends \advanced_testcase {
         $user = $this->getDataGenerator()->create_and_enrol($course, 'student');
         $context = \context_course::instance($course->id);
         $roleid = $this->getDataGenerator()->create_role();
-        assign_capability('local/sis_courseschedule:manage', CAP_ALLOW, $roleid, $context->id, true);
+        assign_capability('local/siscourseschedule:manage', CAP_ALLOW, $roleid, $context->id, true);
         $this->getDataGenerator()->role_assign($roleid, $user->id, $context->id);
         $this->assertFalse(access_policy::check($course->id, $user->id, $this->ts('2026-10-19 03:00:00'))->allowed);
     }
@@ -134,7 +134,7 @@ final class access_policy_test extends \advanced_testcase {
         $course = $this->course_with_rule();
         $context = \context_course::instance($course->id);
         $roleid = $this->getDataGenerator()->create_role();
-        assign_capability('local/sis_courseschedule:manage', CAP_ALLOW, $roleid, $context->id, true);
+        assign_capability('local/siscourseschedule:manage', CAP_ALLOW, $roleid, $context->id, true);
         $user = $this->getDataGenerator()->create_and_enrol($course, 'student');
         $this->getDataGenerator()->role_assign($roleid, $user->id, $context->id);
         $this->assertTrue(access_policy::is_restricted_without_bypass($course->id, $user->id));
@@ -159,7 +159,7 @@ final class access_policy_test extends \advanced_testcase {
         $this->getDataGenerator()->enrol_user($user->id, $b->id, 'student');
         $roleid = $this->getDataGenerator()->create_role();
         $contexta = \context_course::instance($a->id);
-        assign_capability('local/sis_courseschedule:bypass', CAP_ALLOW, $roleid, $contexta->id, true);
+        assign_capability('local/siscourseschedule:bypass', CAP_ALLOW, $roleid, $contexta->id, true);
         $this->getDataGenerator()->role_assign($roleid, $user->id, $contexta->id);
         $ts = $this->ts('2026-10-19 03:00:00');
         $this->assertTrue(access_policy::check($a->id, $user->id, $ts)->allowed);

@@ -17,7 +17,7 @@
 /**
  * Portuguese (Brazil) language strings.
  *
- * @package    local_sis_courseschedule
+ * @package    local_siscourseschedule
  * @author     Thiago Serrão
  * @copyright  2026 SIS
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -40,6 +40,8 @@ $string['errorinvalidslots'] = 'Os períodos selecionados são inválidos. Recar
 $string['erroroverlap'] = 'Dois períodos se sobrepõem no mesmo dia.';
 $string['intervalcrossmidnight'] = 'Um período não pode atravessar a meia-noite. Para permitir, por exemplo, de segunda 22:00 a terça 02:00, selecione segunda 22:00-24:00 e terça 00:00-02:00.';
 $string['intervalsheader'] = 'Intervalos semanais';
+$string['legacymigrationcodepresent'] = 'O plugin antigo {$a->component} ainda está no código do Moodle. Remova a pasta dele e rode a atualização de novo: os dados serão transferidos automaticamente para este plugin.';
+$string['legacymigrationoldversion'] = 'O plugin antigo {$a->component} está instalado na versão {$a->installed}, antiga demais para a migração automática. Atualize-o primeiro para a versão {$a->required} ou mais recente, depois troque-o por este plugin e rode a atualização de novo.';
 $string['managescheduleblocked'] = 'Gerenciar os horários de acesso';
 $string['managerbypassnotice'] = 'Você pode configurar estes horários, mas não tem a permissão "Acessar o curso fora dos horários permitidos". Enquanto a restrição estiver ativa, o conteúdo do curso permanece bloqueado para você fora dos horários permitidos; esta página de configuração continua disponível.';
 $string['navigationlabel'] = 'Horários de acesso';
@@ -52,8 +54,8 @@ $string['scheduleotherdays'] = 'Nos demais dias o curso não está disponível.'
 $string['schedulesaved'] = 'Os horários de acesso foram salvos. Horário atual: {$a}';
 $string['schedulesummary'] = 'Horário salvo atualmente';
 $string['scheduletimezone'] = 'Fuso horário: {$a}';
-$string['sis_courseschedule:bypass'] = 'Acessar o curso fora dos horários permitidos';
-$string['sis_courseschedule:manage'] = 'Gerenciar os horários de acesso ao curso';
+$string['siscourseschedule:bypass'] = 'Acessar o curso fora dos horários permitidos';
+$string['siscourseschedule:manage'] = 'Gerenciar os horários de acesso ao curso';
 $string['timezone'] = 'Fuso horário do curso';
 $string['timezone_help'] = 'Os horários permitidos são avaliados neste fuso horário, independentemente do fuso de cada usuário.';
 $string['grid_addperiod'] = 'Adicionar período (08:00-12:00)';

@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_sis_courseschedule\local;
+namespace local_siscourseschedule\local;
 
 /**
  * Turns a schedule into plain text (days, intervals and timezone) for notices and error messages.
@@ -23,7 +23,7 @@ namespace local_sis_courseschedule\local;
  * must still pass it through s() or equivalent. As a defence in depth, the timezone is reduced to the
  * characters allowed in IANA identifiers.
  *
- * @package    local_sis_courseschedule
+ * @package    local_siscourseschedule
  * @author     Thiago Serrão
  * @copyright  2026 SIS
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -64,7 +64,7 @@ class schedule_formatter {
                 fn($pair) => self::format_minute($pair[0]) . ' - ' . self::format_minute($pair[1]),
                 $byday[$number]
             );
-            $lines[] = get_string('scheduleline', 'local_sis_courseschedule', (object) [
+            $lines[] = get_string('scheduleline', 'local_siscourseschedule', (object) [
                 'day' => get_string($identifier, 'calendar'),
                 'intervals' => implode(', ', $intervals),
             ]);
@@ -80,7 +80,7 @@ class schedule_formatter {
      */
     public static function format_timezone(\stdClass $schedule): string {
         $timezone = preg_replace('/[^A-Za-z0-9_\/+\-]/', '', (string) $schedule->timezone);
-        return get_string('scheduletimezone', 'local_sis_courseschedule', $timezone);
+        return get_string('scheduletimezone', 'local_siscourseschedule', $timezone);
     }
 
     /**
@@ -102,7 +102,7 @@ class schedule_formatter {
             $zone = new \DateTimeZone($timezone);
         }
         $moment = (new \DateTimeImmutable('@' . $timestamp))->setTimezone($zone);
-        return get_string('currenttime', 'local_sis_courseschedule', (object) [
+        return get_string('currenttime', 'local_siscourseschedule', (object) [
             'day' => get_string(self::DAYS[(int) $moment->format('N')], 'calendar'),
             'time' => $moment->format('H:i'),
             'timezone' => $timezone,
@@ -121,7 +121,7 @@ class schedule_formatter {
         }
         $days = self::format_day_lines($schedule);
         $text = $days ? implode('; ', $days) . '. ' : '';
-        return $text . get_string('scheduleotherdays', 'local_sis_courseschedule') . ' ' .
+        return $text . get_string('scheduleotherdays', 'local_siscourseschedule') . ' ' .
             self::format_timezone($schedule) . '.';
     }
 
@@ -134,7 +134,7 @@ class schedule_formatter {
     public static function closed_message(int $courseid): string {
         return get_string(
             'courseaccessclosed',
-            'local_sis_courseschedule',
+            'local_siscourseschedule',
             self::format_text(schedule_repository::get_by_course($courseid))
         );
     }

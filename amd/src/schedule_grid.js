@@ -20,7 +20,7 @@
  * starting on an allowed cell removes them. The list below the grid edits intervals to the minute
  * and is the keyboard alternative. The model is serialised into the hidden slotsjson field.
  *
- * @module     local_sis_courseschedule/schedule_grid
+ * @module     local_siscourseschedule/schedule_grid
  * @author     Thiago Serrão
  * @copyright  2026 SIS
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later

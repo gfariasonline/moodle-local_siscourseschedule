@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<XMLDB PATH="local/sis_courseschedule/db" VERSION="20261018" COMMENT="XMLDB file for Moodle local/sis_courseschedule"
+<XMLDB PATH="local/siscourseschedule/db" VERSION="20261018" COMMENT="XMLDB file for Moodle local/siscourseschedule"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xsi:noNamespaceSchemaLocation="../../../lib/xmldb/xmldb.xsd"
 >
   <TABLES>
-    <TABLE NAME="local_sis_courseschedule" COMMENT="Weekly access schedule rule, one per course">
+    <TABLE NAME="local_siscourseschedule" COMMENT="Weekly access schedule rule, one per course">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="courseid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="Course the rule applies to"/>
@@ -18,7 +18,7 @@
         <KEY NAME="courseid" TYPE="foreign-unique" FIELDS="courseid" REFTABLE="course" REFFIELDS="id"/>
       </KEYS>
     </TABLE>
-    <TABLE NAME="local_sis_courseschedule_slt" COMMENT="Allowed time interval of a course schedule">
+    <TABLE NAME="local_siscourseschedule_slt" COMMENT="Allowed time interval of a course schedule">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="scheduleid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="Owning schedule"/>
@@ -28,7 +28,7 @@
       </FIELDS>
       <KEYS>
         <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
-        <KEY NAME="scheduleid" TYPE="foreign" FIELDS="scheduleid" REFTABLE="local_sis_courseschedule" REFFIELDS="id"/>
+        <KEY NAME="scheduleid" TYPE="foreign" FIELDS="scheduleid" REFTABLE="local_siscourseschedule" REFFIELDS="id"/>
       </KEYS>
       <INDEXES>
         <INDEX NAME="schedule-weekday" UNIQUE="false" FIELDS="scheduleid, weekday"/>

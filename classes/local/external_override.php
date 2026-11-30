@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_sis_courseschedule\local;
+namespace local_siscourseschedule\local;
 
 /**
  * Adapter for the override_webservice_execution callback (REST, AJAX and external_api wrapper).
@@ -40,7 +40,7 @@ namespace local_sis_courseschedule\local;
  * Not covered (documented exclusions): calendar iCal export, question toggleflag, functions of
  * third-party plugins that do not validate a course context.
  *
- * @package    local_sis_courseschedule
+ * @package    local_siscourseschedule
  * @author     Thiago Serrão
  * @copyright  2026 SIS
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later

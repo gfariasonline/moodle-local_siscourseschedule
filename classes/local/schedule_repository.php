@@ -14,21 +14,21 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_sis_courseschedule\local;
+namespace local_siscourseschedule\local;
 
 /**
  * Persistence of course schedules (one rule per course, with its weekly intervals).
  *
- * @package    local_sis_courseschedule
+ * @package    local_siscourseschedule
  * @author     Thiago Serrão
  * @copyright  2026 SIS
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class schedule_repository {
     /** @var string Table with the rule of each course. */
-    private const TABLE = 'local_sis_courseschedule';
+    private const TABLE = 'local_siscourseschedule';
     /** @var string Table with the allowed intervals. */
-    private const SLOTTABLE = 'local_sis_courseschedule_slt';
+    private const SLOTTABLE = 'local_siscourseschedule_slt';
 
     /**
      * Get the rule of a course with its intervals.

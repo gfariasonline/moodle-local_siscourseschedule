@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_sis_courseschedule\privacy;
+namespace local_siscourseschedule\privacy;
 
 /**
  * Privacy provider.
@@ -24,7 +24,7 @@ namespace local_sis_courseschedule\privacy;
  * edited the rule nor any access attempt or decision, so no personal data is stored.
  * Revisit this provider (and implement the request provider) if an editor id or a history is added.
  *
- * @package    local_sis_courseschedule
+ * @package    local_siscourseschedule
  * @author     Thiago Serrão
  * @copyright  2026 SIS
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later

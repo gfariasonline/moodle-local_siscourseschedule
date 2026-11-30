@@ -14,14 +14,14 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_sis_courseschedule;
+namespace local_siscourseschedule;
 
 use core_external\external_api;
 use DateTimeImmutable;
 use DateTimeZone;
-use local_sis_courseschedule\local\access_guard;
-use local_sis_courseschedule\local\external_override;
-use local_sis_courseschedule\local\schedule_repository;
+use local_siscourseschedule\local\access_guard;
+use local_siscourseschedule\local\external_override;
+use local_siscourseschedule\local\schedule_repository;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -33,12 +33,12 @@ require_once($CFG->dirroot . '/calendar/lib.php');
 /**
  * Tests for the override_webservice_execution adapter, through external_api::call_external_function().
  *
- * @package    local_sis_courseschedule
+ * @package    local_siscourseschedule
  * @category   test
  * @author     Thiago Serrão
  * @copyright  2026 SIS
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_sis_courseschedule\local\external_override
+ * @covers     \local_siscourseschedule\local\external_override
  */
 final class external_override_test extends \advanced_testcase {
     /** @var string Course timezone. */
@@ -218,7 +218,7 @@ final class external_override_test extends \advanced_testcase {
         [$a, $b, $student] = $this->scenario();
         $context = \context_course::instance($a->id);
         $roleid = $this->getDataGenerator()->create_role();
-        assign_capability('local/sis_courseschedule:bypass', CAP_ALLOW, $roleid, $context->id, true);
+        assign_capability('local/siscourseschedule:bypass', CAP_ALLOW, $roleid, $context->id, true);
         $this->getDataGenerator()->role_assign($roleid, $student->id, $context->id);
         $this->setUser($student);
         $response = $this->call('core_calendar_get_action_events_by_timesort', [['timesortfrom' => 1, 'limitnum' => 20]]);
@@ -300,6 +300,6 @@ final class external_override_test extends \advanced_testcase {
 
     public function test_override_callback_is_registered_and_used_by_the_wrapper(): void {
         $callbacks = get_plugins_with_function('override_webservice_execution', 'lib.php', false);
-        $this->assertArrayHasKey('sis_courseschedule', $callbacks['local'] ?? []);
+        $this->assertArrayHasKey('siscourseschedule', $callbacks['local'] ?? []);
     }
 }

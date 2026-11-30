@@ -17,7 +17,7 @@
 /**
  * English language strings.
  *
- * @package    local_sis_courseschedule
+ * @package    local_siscourseschedule
  * @author     Thiago Serrão
  * @copyright  2026 SIS
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -40,6 +40,8 @@ $string['errorinvalidslots'] = 'The selected periods are invalid. Reload the pag
 $string['erroroverlap'] = 'Two periods overlap on the same day.';
 $string['intervalcrossmidnight'] = 'A period cannot cross midnight. To allow, for example, Monday 22:00 to Tuesday 02:00, select Monday 22:00-24:00 and Tuesday 00:00-02:00.';
 $string['intervalsheader'] = 'Weekly intervals';
+$string['legacymigrationcodepresent'] = 'The former plugin {$a->component} is still in the Moodle code. Remove its folder and run the upgrade again: its data will be moved to this plugin automatically.';
+$string['legacymigrationoldversion'] = 'The former plugin {$a->component} is installed at version {$a->installed}, too old to be migrated automatically. Upgrade it to version {$a->required} or later first, then replace it with this plugin and run the upgrade again.';
 $string['managescheduleblocked'] = 'Manage the access schedule';
 $string['managerbypassnotice'] = 'You can configure this schedule, but you do not have the "Access the course outside the scheduled hours" capability. While the restriction is active, the course content stays blocked for you outside the allowed hours; this configuration page remains available.';
 $string['navigationlabel'] = 'Access schedules';
@@ -52,8 +54,8 @@ $string['scheduleotherdays'] = 'On the other days the course is not available.';
 $string['schedulesaved'] = 'The access schedule was saved. Current schedule: {$a}';
 $string['schedulesummary'] = 'Current saved schedule';
 $string['scheduletimezone'] = 'Time zone: {$a}';
-$string['sis_courseschedule:bypass'] = 'Access the course outside the scheduled hours';
-$string['sis_courseschedule:manage'] = 'Manage the course access schedule';
+$string['siscourseschedule:bypass'] = 'Access the course outside the scheduled hours';
+$string['siscourseschedule:manage'] = 'Manage the course access schedule';
 $string['timezone'] = 'Course time zone';
 $string['timezone_help'] = 'The allowed hours are evaluated in this time zone, regardless of the time zone of each user.';
 $string['grid_addperiod'] = 'Add period (08:00-12:00)';

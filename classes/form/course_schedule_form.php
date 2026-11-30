@@ -14,9 +14,9 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_sis_courseschedule\form;
+namespace local_siscourseschedule\form;
 
-use local_sis_courseschedule\local\schedule_formatter;
+use local_siscourseschedule\local\schedule_formatter;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -29,7 +29,7 @@ require_once($CFG->libdir . '/formslib.php');
  * weekly grid (AMD module schedule_grid) that serialises them as JSON in the hidden field slotsjson:
  * a list of objects with weekday (1-7), startminute and endminute.
  *
- * @package    local_sis_courseschedule
+ * @package    local_siscourseschedule
  * @author     Thiago Serrão
  * @copyright  2026 SIS
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -45,28 +45,28 @@ class course_schedule_form extends \moodleform {
         $mform->addElement('hidden', 'courseid', $this->_customdata['courseid']);
         $mform->setType('courseid', PARAM_INT);
 
-        $mform->addElement('static', 'impact', '', get_string('scheduleimpact', 'local_sis_courseschedule'));
-        $summary = $schedule ? schedule_formatter::format_text($schedule) : get_string('schedulenone', 'local_sis_courseschedule');
-        $mform->addElement('static', 'currentsummary', get_string('schedulesummary', 'local_sis_courseschedule'), s($summary));
+        $mform->addElement('static', 'impact', '', get_string('scheduleimpact', 'local_siscourseschedule'));
+        $summary = $schedule ? schedule_formatter::format_text($schedule) : get_string('schedulenone', 'local_siscourseschedule');
+        $mform->addElement('static', 'currentsummary', get_string('schedulesummary', 'local_siscourseschedule'), s($summary));
 
-        $mform->addElement('advcheckbox', 'enabled', get_string('enabled', 'local_sis_courseschedule'));
-        $mform->addHelpButton('enabled', 'enabled', 'local_sis_courseschedule');
+        $mform->addElement('advcheckbox', 'enabled', get_string('enabled', 'local_siscourseschedule'));
+        $mform->addHelpButton('enabled', 'enabled', 'local_siscourseschedule');
 
         $zones = array_combine(\DateTimeZone::listIdentifiers(), \DateTimeZone::listIdentifiers());
-        $mform->addElement('autocomplete', 'timezone', get_string('timezone', 'local_sis_courseschedule'), $zones);
-        $mform->addHelpButton('timezone', 'timezone', 'local_sis_courseschedule');
+        $mform->addElement('autocomplete', 'timezone', get_string('timezone', 'local_siscourseschedule'), $zones);
+        $mform->addHelpButton('timezone', 'timezone', 'local_siscourseschedule');
         $mform->setDefault('timezone', \core_date::get_server_timezone());
         $mform->addElement('static', 'currenttime', '', s(schedule_formatter::format_current_time(
             $schedule->timezone ?? \core_date::get_server_timezone()
         )));
 
-        $mform->addElement('header', 'intervalshdr', get_string('intervalsheader', 'local_sis_courseschedule'));
-        $mform->addElement('static', 'midnightnote', '', get_string('intervalcrossmidnight', 'local_sis_courseschedule'));
+        $mform->addElement('header', 'intervalshdr', get_string('intervalsheader', 'local_siscourseschedule'));
+        $mform->addElement('static', 'midnightnote', '', get_string('intervalcrossmidnight', 'local_siscourseschedule'));
 
         $mform->addElement('hidden', 'slotsjson');
         $mform->setType('slotsjson', PARAM_RAW);
         $mform->setDefault('slotsjson', '[]');
-        $mform->addElement('static', 'schedulegrid', get_string('weeklygrid', 'local_sis_courseschedule'),
+        $mform->addElement('static', 'schedulegrid', get_string('weeklygrid', 'local_siscourseschedule'),
             \html_writer::div('', '', ['id' => 'local-sis-courseschedule-grid']));
 
         $days = [];
@@ -77,10 +77,10 @@ class course_schedule_form extends \moodleform {
         $strings = [];
         foreach (['help', 'copyweekdays', 'clearweek', 'listtitle', 'addperiod', 'remove', 'empty', 'weekday', 'starttime',
                 'endtime'] as $identifier) {
-            $strings[$identifier] = get_string('grid_' . $identifier, 'local_sis_courseschedule');
+            $strings[$identifier] = get_string('grid_' . $identifier, 'local_siscourseschedule');
         }
         global $PAGE;
-        $PAGE->requires->js_call_amd('local_sis_courseschedule/schedule_grid', 'init', [[
+        $PAGE->requires->js_call_amd('local_siscourseschedule/schedule_grid', 'init', [[
             'selector' => '#local-sis-courseschedule-grid',
             'field' => 'slotsjson',
             'days' => $days,
@@ -161,12 +161,12 @@ class course_schedule_form extends \moodleform {
         $errors = parent::validation($data, $files);
         [$slots, $error] = self::decode_slots((string) ($data['slotsjson'] ?? ''));
         if ($error) {
-            $errors['schedulegrid'] = get_string($error, 'local_sis_courseschedule');
+            $errors['schedulegrid'] = get_string($error, 'local_siscourseschedule');
         } else if (!empty($data['enabled']) && !$slots) {
-            $errors['schedulegrid'] = get_string('errornointerval', 'local_sis_courseschedule');
+            $errors['schedulegrid'] = get_string('errornointerval', 'local_siscourseschedule');
         }
         if (!in_array((string) ($data['timezone'] ?? ''), \DateTimeZone::listIdentifiers(), true)) {
-            $errors['timezone'] = get_string('errorinvalidtimezone', 'local_sis_courseschedule');
+            $errors['timezone'] = get_string('errorinvalidtimezone', 'local_siscourseschedule');
         }
         return $errors;
     }

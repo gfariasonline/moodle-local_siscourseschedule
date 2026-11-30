@@ -1,6 +1,6 @@
 # Course access schedules (Horários de acesso ao curso) #
 
-Local plugin `local_sis_courseschedule` for Moodle.
+Local plugin `local_siscourseschedule` for Moodle.
 
 Temporarily blocks online access to selected courses outside the schedule configured for each course. Enrolments, grades and progress are not changed, and other courses remain available.
 
@@ -10,7 +10,7 @@ Per course, teachers or managers with the right capability can:
 * choose the course time zone (IANA identifier);
 * select the allowed hours of each weekday in a weekly drag-select grid (one or more periods per day).
 
-Outside the allowed hours, the browser shows a notice with the allowed days, intervals and time zone, and web service functions covered by the plugin return the error `courseaccessclosed`. Users with the `local/sis_courseschedule:bypass` capability are not restricted. Each new online request is evaluated again.
+Outside the allowed hours, the browser shows a notice with the allowed days, intervals and time zone, and web service functions covered by the plugin return the error `courseaccessclosed`. Users with the `local/siscourseschedule:bypass` capability are not restricted. Each new online request is evaluated again.
 
 Covered: the course page, activities and protected files of modules that check course login, web services and AJAX functions that validate the course context, `core_course_get_contents`, and calendar events of closed courses (filtered out of the calendar web services).
 
@@ -25,8 +25,8 @@ The plugin does not store a history of access attempts or the identity of the pe
 
 ## Capabilities ##
 
-* `local/sis_courseschedule:manage` - configure the schedule of a course (granted by default to managers and editing teachers).
-* `local/sis_courseschedule:bypass` - ignore the schedule restriction (granted by default to managers and editing teachers).
+* `local/siscourseschedule:manage` - configure the schedule of a course (granted by default to managers and editing teachers).
+* `local/siscourseschedule:bypass` - ignore the schedule restriction (granted by default to managers and editing teachers).
 
 ## Installing via uploaded ZIP file ##
 
@@ -38,11 +38,11 @@ The plugin does not store a history of access attempts or the identity of the pe
 
 The plugin can be also installed by putting the contents of this directory to
 
-    {your/moodle/dirroot}/local/sis_courseschedule
+    {your/moodle/dirroot}/local/siscourseschedule
 
 On Moodle versions that use the `public` directory, the destination is
 
-    {your/moodle/dirroot}/public/local/sis_courseschedule
+    {your/moodle/dirroot}/public/local/siscourseschedule
 
 Afterwards, log in to your Moodle site as an admin and go to _Site administration > Notifications_ to complete the installation.
 
@@ -52,12 +52,23 @@ Alternatively, you can run
 
 to complete the installation from the command line.
 
+## Upgrading from local_sis_courseschedule ##
+
+This plugin used to be called `local_sis_courseschedule`. A site that has the former plugin installed does not lose anything:
+
+1. Remove the former plugin's folder (`local/sis_courseschedule`). Do **not** uninstall it from the Moodle admin, that would delete its data.
+2. Add this plugin's folder (`local/siscourseschedule`) and run the Moodle upgrade.
+
+During installation this plugin moves the former data to its own name: tables, settings, role permissions, scheduled task changes, message preferences, sent notifications and stored files. The former plugin then disappears from the plugin list. If the former folder is still present, the upgrade stops and asks to remove it. The former plugin must be at version 2026101801 or later; an older one stops the upgrade with a message asking to update it first.
+
+Course backups made with the former plugin do not restore its data into this one.
+
 ## Usage ##
 
-Open the course, then _Course settings > Access schedules_ (or `/local/sis_courseschedule/edit.php?courseid=COURSEID`). Enable the rule, choose the time zone and drag over the weekly grid to select the allowed hours (the list below the grid edits periods to the minute). The start of a period is inclusive and the end is exclusive. Days without periods are closed. Saving returns to the course page.
+Open the course, then _Course settings > Access schedules_ (or `/local/siscourseschedule/edit.php?courseid=COURSEID`). Enable the rule, choose the time zone and drag over the weekly grid to select the allowed hours (the list below the grid edits periods to the minute). The start of a period is inclusive and the end is exclusive. Days without periods are closed. Saving returns to the course page.
 
 A step-by-step tutorial (in Portuguese) is available in the project wiki:
-https://github.com/gfariasonline/moodle-local_sis_courseschedule/wiki/Tutorial-de-uso
+https://github.com/gfariasonline/moodle-local_siscourseschedule/wiki/Tutorial-de-uso
 
 ## Maturity ##
 

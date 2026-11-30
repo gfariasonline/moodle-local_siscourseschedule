@@ -17,7 +17,7 @@
 /**
  * Capability definitions.
  *
- * @package    local_sis_courseschedule
+ * @package    local_siscourseschedule
  * @author     Thiago Serrão
  * @copyright  2026 SIS
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -27,7 +27,7 @@ defined('MOODLE_INTERNAL') || die();
 
 $capabilities = [
     // Manage the access schedule of a course.
-    'local/sis_courseschedule:manage' => [
+    'local/siscourseschedule:manage' => [
         'captype' => 'write',
         'contextlevel' => CONTEXT_COURSE,
         'archetypes' => [
@@ -36,7 +36,7 @@ $capabilities = [
         ],
     ],
     // Exception: use the course outside the scheduled hours.
-    'local/sis_courseschedule:bypass' => [
+    'local/siscourseschedule:bypass' => [
         'captype' => 'read',
         'contextlevel' => CONTEXT_COURSE,
         'archetypes' => [

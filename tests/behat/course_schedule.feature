@@ -1,4 +1,4 @@
-@local @local_sis_courseschedule @javascript
+@local @local_siscourseschedule @javascript
 Feature: Course access schedules
   In order to limit online access to a course at specific times
   As a teacher

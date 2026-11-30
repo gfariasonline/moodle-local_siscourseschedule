@@ -14,10 +14,10 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_sis_courseschedule;
+namespace local_siscourseschedule;
 
-use local_sis_courseschedule\form\course_schedule_form;
-use local_sis_courseschedule\local\schedule_repository;
+use local_siscourseschedule\form\course_schedule_form;
+use local_siscourseschedule\local\schedule_repository;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -27,12 +27,12 @@ require_once($CFG->libdir . '/formslib.php');
 /**
  * Tests for the schedule form helpers and validation.
  *
- * @package    local_sis_courseschedule
+ * @package    local_siscourseschedule
  * @category   test
  * @author     Thiago Serrão
  * @copyright  2026 SIS
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_sis_courseschedule\form\course_schedule_form
+ * @covers     \local_siscourseschedule\form\course_schedule_form
  */
 final class course_schedule_form_test extends \advanced_testcase {
     /**
@@ -44,7 +44,7 @@ final class course_schedule_form_test extends \advanced_testcase {
     private function validate(array $data): array {
         $this->resetAfterTest();
         $course = $this->getDataGenerator()->create_course();
-        $form = new course_schedule_form(new \moodle_url('/local/sis_courseschedule/edit.php'), [
+        $form = new course_schedule_form(new \moodle_url('/local/siscourseschedule/edit.php'), [
             'courseid' => $course->id, 'schedule' => null,
         ]);
         $data += ['enabled' => 1, 'timezone' => 'America/Sao_Paulo', 'slotsjson' => '[]'];
@@ -127,7 +127,7 @@ final class course_schedule_form_test extends \advanced_testcase {
         $this->assertSame([], course_schedule_form::to_form_data(null));
 
         // The form with a stored rule renders the grid mount point and the preloaded intervals.
-        $instance = new course_schedule_form(new \moodle_url('/local/sis_courseschedule/edit.php'), [
+        $instance = new course_schedule_form(new \moodle_url('/local/siscourseschedule/edit.php'), [
             'courseid' => $course->id, 'schedule' => schedule_repository::get_by_course($course->id),
         ]);
         $instance->set_data($form);

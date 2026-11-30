@@ -17,7 +17,7 @@
 /**
  * Database upgrades for the course access schedule.
  *
- * @package    local_sis_courseschedule
+ * @package    local_siscourseschedule
  * @author     Thiago Serrão
  * @copyright  2026 SIS
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -29,16 +29,16 @@
  * @param int $oldversion Previously installed version.
  * @return bool
  */
-function xmldb_local_sis_courseschedule_upgrade($oldversion): bool {
+function xmldb_local_siscourseschedule_upgrade($oldversion): bool {
     global $DB;
 
     if ($oldversion < 2026101801) {
         $dbman = $DB->get_manager();
         $legacytable = new xmldb_table('local_sis_coursesched_slot');
         if ($dbman->table_exists($legacytable)) {
-            $dbman->rename_table($legacytable, 'local_sis_courseschedule_slt');
+            $dbman->rename_table($legacytable, 'local_siscourseschedule_slt');
         }
-        upgrade_plugin_savepoint(true, 2026101801, 'local', 'sis_courseschedule');
+        upgrade_plugin_savepoint(true, 2026101801, 'local', 'siscourseschedule');
     }
 
     return true;

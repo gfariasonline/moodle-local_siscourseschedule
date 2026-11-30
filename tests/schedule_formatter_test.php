@@ -14,20 +14,20 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_sis_courseschedule;
+namespace local_siscourseschedule;
 
-use local_sis_courseschedule\local\schedule_formatter;
-use local_sis_courseschedule\local\schedule_repository;
+use local_siscourseschedule\local\schedule_formatter;
+use local_siscourseschedule\local\schedule_repository;
 
 /**
  * Tests for the schedule formatter.
  *
- * @package    local_sis_courseschedule
+ * @package    local_siscourseschedule
  * @category   test
  * @author     Thiago Serrão
  * @copyright  2026 SIS
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_sis_courseschedule\local\schedule_formatter
+ * @covers     \local_siscourseschedule\local\schedule_formatter
  */
 final class schedule_formatter_test extends \advanced_testcase {
     public function test_minutes_are_formatted_with_24_00_as_end(): void {
@@ -60,10 +60,10 @@ final class schedule_formatter_test extends \advanced_testcase {
     public function test_portuguese_strings_cover_the_english_ones(): void {
         // The pt_br pack may not be installed in the test site, so compare the plugin files directly.
         $string = [];
-        include(__DIR__ . '/../lang/en/local_sis_courseschedule.php');
+        include(__DIR__ . '/../lang/en/local_siscourseschedule.php');
         $english = array_keys($string);
         $string = [];
-        include(__DIR__ . '/../lang/pt_br/local_sis_courseschedule.php');
+        include(__DIR__ . '/../lang/pt_br/local_siscourseschedule.php');
         $this->assertSame([], array_diff($english, array_keys($string)));
         $this->assertSame([], array_diff(array_keys($string), $english));
         $this->assertStringStartsWith('Não é possível acessar este curso no momento.', $string['courseaccessclosed']);
@@ -94,7 +94,7 @@ final class schedule_formatter_test extends \advanced_testcase {
 
     public function test_current_time_string_exists_in_portuguese(): void {
         $string = [];
-        include(__DIR__ . '/../lang/pt_br/local_sis_courseschedule.php');
+        include(__DIR__ . '/../lang/pt_br/local_siscourseschedule.php');
         $this->assertStringStartsWith('Horário atual no curso:', $string['currenttime']);
     }
 

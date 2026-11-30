@@ -17,7 +17,7 @@
 /**
  * Fixtures for browser acceptance of course access schedules.
  *
- * @package    local_sis_courseschedule
+ * @package    local_siscourseschedule
  * @author     Thiago Serrão
  * @copyright  2026 SIS
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -26,7 +26,7 @@
 /**
  * Schedule fixtures using the same repository as the configuration form.
  */
-class behat_local_sis_courseschedule extends behat_base {
+class behat_local_siscourseschedule extends behat_base {
     /**
      * Capture optional local visual evidence without writing artifacts into the plugin.
      *
@@ -40,7 +40,7 @@ class behat_local_sis_courseschedule extends behat_base {
         }
         $url = $this->getSession()->getCurrentUrl();
         foreach (['blocked', 'edit'] as $page) {
-            if (str_contains($url, '/local/sis_courseschedule/' . $page . '.php')) {
+            if (str_contains($url, '/local/siscourseschedule/' . $page . '.php')) {
                 $this->saveScreenshot($page . '.png', $directory);
             }
         }
@@ -58,7 +58,7 @@ class behat_local_sis_courseschedule extends behat_base {
         $courseid = $DB->get_field('course', 'id', ['shortname' => $shortname], MUST_EXIST);
         $now = new DateTimeImmutable('now', new DateTimeZone('America/Fortaleza'));
         $tomorrow = (int) $now->format('N') % 7 + 1;
-        \local_sis_courseschedule\local\schedule_repository::save((int) $courseid, true, 'America/Fortaleza', [
+        \local_siscourseschedule\local\schedule_repository::save((int) $courseid, true, 'America/Fortaleza', [
             ['weekday' => $tomorrow, 'startminute' => 480, 'endminute' => 1080],
         ]);
     }

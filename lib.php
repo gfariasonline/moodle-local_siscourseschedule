@@ -17,7 +17,7 @@
 /**
  * Moodle callbacks of the Course access schedules plugin.
  *
- * @package    local_sis_courseschedule
+ * @package    local_siscourseschedule
  * @author     Thiago Serrão
  * @copyright  2026 SIS
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -35,14 +35,14 @@
  * @param bool $setwantsurltome
  * @param bool $preventredirect
  */
-function local_sis_courseschedule_after_require_login(
+function local_siscourseschedule_after_require_login(
     $courseorid = null,
     $autologinguest = true,
     $cm = null,
     $setwantsurltome = true,
     $preventredirect = false
 ) {
-    \local_sis_courseschedule\local\access_guard::after_require_login($courseorid, (bool) $preventredirect);
+    \local_siscourseschedule\local\access_guard::after_require_login($courseorid, (bool) $preventredirect);
 }
 
 /**
@@ -52,8 +52,8 @@ function local_sis_courseschedule_after_require_login(
  * @param array $params
  * @return mixed False to let core run the function; any other value replaces its result.
  */
-function local_sis_courseschedule_override_webservice_execution($externalfunctioninfo, $params) {
-    return \local_sis_courseschedule\local\external_override::execute($externalfunctioninfo, (array) $params);
+function local_siscourseschedule_override_webservice_execution($externalfunctioninfo, $params) {
+    return \local_siscourseschedule\local\external_override::execute($externalfunctioninfo, (array) $params);
 }
 
 /**
@@ -63,16 +63,16 @@ function local_sis_courseschedule_override_webservice_execution($externalfunctio
  * @param stdClass $course
  * @param context $context Course context.
  */
-function local_sis_courseschedule_extend_navigation_course($navigation, $course, $context) {
-    if ($course->id == SITEID || !has_capability('local/sis_courseschedule:manage', $context)) {
+function local_siscourseschedule_extend_navigation_course($navigation, $course, $context) {
+    if ($course->id == SITEID || !has_capability('local/siscourseschedule:manage', $context)) {
         return;
     }
     $navigation->add(
-        get_string('navigationlabel', 'local_sis_courseschedule'),
-        new moodle_url('/local/sis_courseschedule/edit.php', ['courseid' => $course->id]),
+        get_string('navigationlabel', 'local_siscourseschedule'),
+        new moodle_url('/local/siscourseschedule/edit.php', ['courseid' => $course->id]),
         navigation_node::TYPE_SETTING,
         null,
-        'local_sis_courseschedule',
+        'local_siscourseschedule',
         new pix_icon('i/calendar', '')
     );
 }

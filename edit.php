@@ -17,7 +17,7 @@
 /**
  * Configuration of the access schedule of a course.
  *
- * @package    local_sis_courseschedule
+ * @package    local_siscourseschedule
  * @author     Thiago Serrão
  * @copyright  2026 SIS
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -36,35 +36,35 @@ $course = get_course($courseid);
 $context = context_course::instance($course->id);
 
 require_login($course);
-require_capability('local/sis_courseschedule:manage', $context);
+require_capability('local/siscourseschedule:manage', $context);
 
-$url = new moodle_url('/local/sis_courseschedule/edit.php', ['courseid' => $course->id]);
+$url = new moodle_url('/local/siscourseschedule/edit.php', ['courseid' => $course->id]);
 $PAGE->set_url($url);
 $PAGE->set_context($context);
 $PAGE->set_pagelayout('admin');
 $PAGE->set_show_course_index(false);
 $PAGE->set_secondary_navigation(false);
-$PAGE->set_title(get_string('editschedule', 'local_sis_courseschedule'));
+$PAGE->set_title(get_string('editschedule', 'local_siscourseschedule'));
 $PAGE->set_heading(format_string($course->fullname, true, ['context' => $context]));
 
-$schedule = \local_sis_courseschedule\local\schedule_repository::get_by_course($course->id);
-$form = new \local_sis_courseschedule\form\course_schedule_form($url, ['courseid' => $course->id, 'schedule' => $schedule]);
-$form->set_data(\local_sis_courseschedule\form\course_schedule_form::to_form_data($schedule));
+$schedule = \local_siscourseschedule\local\schedule_repository::get_by_course($course->id);
+$form = new \local_siscourseschedule\form\course_schedule_form($url, ['courseid' => $course->id, 'schedule' => $schedule]);
+$form->set_data(\local_siscourseschedule\form\course_schedule_form::to_form_data($schedule));
 
 if ($form->is_cancelled()) {
     redirect(course_get_url($course));
 }
 if ($data = $form->get_data()) {
     // The course comes from the validated login above; the hidden form field is never trusted.
-    $slots = \local_sis_courseschedule\form\course_schedule_form::slots_from_json((string) ($data->slotsjson ?? ''));
-    \local_sis_courseschedule\local\schedule_repository::save($course->id, !empty($data->enabled), $data->timezone, $slots);
-    $saved = \local_sis_courseschedule\local\schedule_repository::get_by_course($course->id);
+    $slots = \local_siscourseschedule\form\course_schedule_form::slots_from_json((string) ($data->slotsjson ?? ''));
+    \local_siscourseschedule\local\schedule_repository::save($course->id, !empty($data->enabled), $data->timezone, $slots);
+    $saved = \local_siscourseschedule\local\schedule_repository::get_by_course($course->id);
     redirect(
         course_get_url($course),
         get_string(
             'schedulesaved',
-            'local_sis_courseschedule',
-            \local_sis_courseschedule\local\schedule_formatter::format_text($saved)
+            'local_siscourseschedule',
+            \local_siscourseschedule\local\schedule_formatter::format_text($saved)
         ),
         null,
         \core\output\notification::NOTIFY_SUCCESS
@@ -72,10 +72,10 @@ if ($data = $form->get_data()) {
 }
 
 echo $OUTPUT->header();
-echo $OUTPUT->heading(get_string('editschedule', 'local_sis_courseschedule'));
-if (\local_sis_courseschedule\local\access_policy::is_restricted_without_bypass($course->id, (int) $USER->id)) {
+echo $OUTPUT->heading(get_string('editschedule', 'local_siscourseschedule'));
+if (\local_siscourseschedule\local\access_policy::is_restricted_without_bypass($course->id, (int) $USER->id)) {
     echo $OUTPUT->notification(
-        get_string('managerbypassnotice', 'local_sis_courseschedule'),
+        get_string('managerbypassnotice', 'local_siscourseschedule'),
         \core\output\notification::NOTIFY_INFO
     );
 }

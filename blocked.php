@@ -19,7 +19,7 @@
  *
  * Shows only the notice and the allowed hours; it loads no course content.
  *
- * @package    local_sis_courseschedule
+ * @package    local_siscourseschedule
  * @author     Thiago Serrão
  * @copyright  2026 SIS
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -41,42 +41,42 @@ $context = context_course::instance($course->id);
 require_login($course);
 
 // Reopened (or never closed for this user): go back to the course.
-if (\local_sis_courseschedule\local\access_policy::check($course->id, (int) $USER->id)->allowed) {
+if (\local_siscourseschedule\local\access_policy::check($course->id, (int) $USER->id)->allowed) {
     redirect(course_get_url($course));
 }
 
-$PAGE->set_url(new moodle_url('/local/sis_courseschedule/blocked.php', ['courseid' => $course->id]));
+$PAGE->set_url(new moodle_url('/local/siscourseschedule/blocked.php', ['courseid' => $course->id]));
 $PAGE->set_context($context);
 $PAGE->set_pagelayout('standard');
 $PAGE->set_show_course_index(false);
 $PAGE->set_secondary_navigation(false);
-$PAGE->set_title(get_string('blockedtitle', 'local_sis_courseschedule'));
+$PAGE->set_title(get_string('blockedtitle', 'local_siscourseschedule'));
 $PAGE->set_heading(format_string($course->fullname, true, ['context' => $context]));
 
-$schedule = \local_sis_courseschedule\local\schedule_repository::get_by_course($course->id);
+$schedule = \local_siscourseschedule\local\schedule_repository::get_by_course($course->id);
 
 echo $OUTPUT->header();
 echo $OUTPUT->notification(
-    get_string('courseaccessclosedshort', 'local_sis_courseschedule'),
+    get_string('courseaccessclosedshort', 'local_siscourseschedule'),
     \core\output\notification::NOTIFY_WARNING
 );
 if ($schedule) {
-    echo $OUTPUT->heading(get_string('allowedhours', 'local_sis_courseschedule'), 3);
-    $lines = array_map('s', \local_sis_courseschedule\local\schedule_formatter::format_day_lines($schedule));
+    echo $OUTPUT->heading(get_string('allowedhours', 'local_siscourseschedule'), 3);
+    $lines = array_map('s', \local_siscourseschedule\local\schedule_formatter::format_day_lines($schedule));
     echo html_writer::alist($lines);
-    echo html_writer::tag('p', s(get_string('scheduleotherdays', 'local_sis_courseschedule')));
-    echo html_writer::tag('p', s(\local_sis_courseschedule\local\schedule_formatter::format_timezone($schedule)));
-    echo html_writer::tag('p', s(\local_sis_courseschedule\local\schedule_formatter::format_current_time($schedule->timezone)));
+    echo html_writer::tag('p', s(get_string('scheduleotherdays', 'local_siscourseschedule')));
+    echo html_writer::tag('p', s(\local_siscourseschedule\local\schedule_formatter::format_timezone($schedule)));
+    echo html_writer::tag('p', s(\local_siscourseschedule\local\schedule_formatter::format_current_time($schedule->timezone)));
 }
 echo html_writer::tag('p', html_writer::link(
     new moodle_url('/my/courses.php'),
-    get_string('backtomycourses', 'local_sis_courseschedule'),
+    get_string('backtomycourses', 'local_siscourseschedule'),
     ['class' => 'btn btn-primary']
 ));
-if (has_capability('local/sis_courseschedule:manage', $context)) {
+if (has_capability('local/siscourseschedule:manage', $context)) {
     echo html_writer::tag('p', html_writer::link(
-        new moodle_url('/local/sis_courseschedule/edit.php', ['courseid' => $course->id]),
-        get_string('managescheduleblocked', 'local_sis_courseschedule')
+        new moodle_url('/local/siscourseschedule/edit.php', ['courseid' => $course->id]),
+        get_string('managescheduleblocked', 'local_siscourseschedule')
     ));
 }
 echo $OUTPUT->footer();

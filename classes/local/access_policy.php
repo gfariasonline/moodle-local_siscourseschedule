@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_sis_courseschedule\local;
+namespace local_siscourseschedule\local;
 
 /**
  * Decides whether a user may use a course at a given instant, according to its schedule.
@@ -23,7 +23,7 @@ namespace local_sis_courseschedule\local;
  * enrolment, capabilities and the other normal checks remain the responsibility of core. Decisions
  * are not cached; every call reads the current rule.
  *
- * @package    local_sis_courseschedule
+ * @package    local_siscourseschedule
  * @author     Thiago Serrão
  * @copyright  2026 SIS
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -45,7 +45,7 @@ class access_policy {
             return false;
         }
         $context = \context_course::instance($courseid, IGNORE_MISSING);
-        return $context && !has_capability('local/sis_courseschedule:bypass', $context, $userid);
+        return $context && !has_capability('local/siscourseschedule:bypass', $context, $userid);
     }
 
     /**
@@ -66,7 +66,7 @@ class access_policy {
         }
 
         $context = \context_course::instance($courseid, IGNORE_MISSING);
-        if ($context && has_capability('local/sis_courseschedule:bypass', $context, $userid)) {
+        if ($context && has_capability('local/siscourseschedule:bypass', $context, $userid)) {
             return (object) ['allowed' => true, 'reason' => self::REASON_BYPASS];
         }
         return schedule_evaluator::evaluate($schedule, $timestamp);

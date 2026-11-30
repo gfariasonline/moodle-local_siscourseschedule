@@ -14,19 +14,19 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_sis_courseschedule;
+namespace local_siscourseschedule;
 
-use local_sis_courseschedule\local\schedule_repository;
+use local_siscourseschedule\local\schedule_repository;
 
 /**
  * Tests for the schedule repository.
  *
- * @package    local_sis_courseschedule
+ * @package    local_siscourseschedule
  * @category   test
  * @author     Thiago Serrão
  * @copyright  2026 SIS
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_sis_courseschedule\local\schedule_repository
+ * @covers     \local_siscourseschedule\local\schedule_repository
  */
 final class schedule_repository_test extends \advanced_testcase {
     public function test_get_returns_null_without_rule(): void {
@@ -68,13 +68,13 @@ final class schedule_repository_test extends \advanced_testcase {
             ['weekday' => 4, 'startminute' => 10, 'endminute' => 20],
         ]);
         $second = schedule_repository::get_by_course($course->id);
-        $this->assertSame(1, $DB->count_records('local_sis_courseschedule'));
+        $this->assertSame(1, $DB->count_records('local_siscourseschedule'));
         $this->assertEquals($first->id, $second->id);
         $this->assertEquals($first->timecreated, $second->timecreated);
         $this->assertEquals(0, $second->enabled);
         $this->assertSame('Europe/Lisbon', $second->timezone);
         $this->assertCount(2, $second->slots);
-        $this->assertSame(2, $DB->count_records('local_sis_courseschedule_slt'));
+        $this->assertSame(2, $DB->count_records('local_siscourseschedule_slt'));
     }
 
     public function test_duplicate_courseid_rejected_by_database(): void {
@@ -83,7 +83,7 @@ final class schedule_repository_test extends \advanced_testcase {
         $course = $this->getDataGenerator()->create_course();
         schedule_repository::save($course->id, false, 'UTC', []);
         $this->expectException(\dml_exception::class);
-        $DB->insert_record('local_sis_courseschedule', (object) [
+        $DB->insert_record('local_siscourseschedule', (object) [
             'courseid' => $course->id, 'enabled' => 0, 'timezone' => 'UTC', 'timecreated' => 1, 'timemodified' => 1,
         ]);
     }
@@ -142,8 +142,8 @@ final class schedule_repository_test extends \advanced_testcase {
             schedule_repository::save($course->id, true, $timezone, $slots);
             $this->fail('Expected invalid_parameter_exception');
         } catch (\invalid_parameter_exception $e) {
-            $this->assertSame(0, $DB->count_records('local_sis_courseschedule'));
-            $this->assertSame(0, $DB->count_records('local_sis_courseschedule_slt'));
+            $this->assertSame(0, $DB->count_records('local_siscourseschedule'));
+            $this->assertSame(0, $DB->count_records('local_siscourseschedule_slt'));
         }
     }
 
@@ -200,7 +200,7 @@ final class schedule_repository_test extends \advanced_testcase {
         schedule_repository::delete_by_course($a->id);
         $this->assertNull(schedule_repository::get_by_course($a->id));
         $this->assertNotNull(schedule_repository::get_by_course($b->id));
-        $this->assertSame(1, $DB->count_records('local_sis_courseschedule_slt'));
+        $this->assertSame(1, $DB->count_records('local_siscourseschedule_slt'));
         // Deleting a course without a rule is a no-op.
         schedule_repository::delete_by_course($a->id);
     }
@@ -213,8 +213,8 @@ final class schedule_repository_test extends \advanced_testcase {
         schedule_repository::save($a->id, true, 'UTC', [['weekday' => 1, 'startminute' => 0, 'endminute' => 60]]);
         schedule_repository::save($b->id, true, 'UTC', [['weekday' => 1, 'startminute' => 0, 'endminute' => 60]]);
         delete_course($a->id, false);
-        $this->assertFalse($DB->record_exists('local_sis_courseschedule', ['courseid' => $a->id]));
-        $this->assertSame(1, $DB->count_records('local_sis_courseschedule_slt'));
+        $this->assertFalse($DB->record_exists('local_siscourseschedule', ['courseid' => $a->id]));
+        $this->assertSame(1, $DB->count_records('local_siscourseschedule_slt'));
         $this->assertNotNull(schedule_repository::get_by_course($b->id));
     }
 }

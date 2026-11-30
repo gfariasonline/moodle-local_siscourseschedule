@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_sis_courseschedule\local;
+namespace local_siscourseschedule\local;
 
 /**
  * Applies the access policy at the point where core has already authorised the user for a course.
@@ -27,7 +27,7 @@ namespace local_sis_courseschedule\local;
  * "id" are never read. CLI (including cron), installation and upgrade are exempt, as are the pages
  * of this plugin that must stay reachable while the course is closed.
  *
- * @package    local_sis_courseschedule
+ * @package    local_siscourseschedule
  * @author     Thiago Serrão
  * @copyright  2026 SIS
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -111,7 +111,7 @@ class access_guard {
     public static function closed_exception(int $courseid): \moodle_exception {
         return new \moodle_exception(
             'courseaccessclosed',
-            'local_sis_courseschedule',
+            'local_siscourseschedule',
             '',
             schedule_formatter::format_text(schedule_repository::get_by_course($courseid))
         );
@@ -124,7 +124,7 @@ class access_guard {
      * @return \moodle_url
      */
     public static function get_blocked_url(int $courseid): \moodle_url {
-        return new \moodle_url('/local/sis_courseschedule/blocked.php', ['courseid' => $courseid]);
+        return new \moodle_url('/local/siscourseschedule/blocked.php', ['courseid' => $courseid]);
     }
 
     /**
